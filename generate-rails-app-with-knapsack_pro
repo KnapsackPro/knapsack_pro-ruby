@@ -43,6 +43,9 @@ cp -R $NAME-bak/test $NAME/
 cp -R $NAME-bak/test-unit $NAME/
 cp -R $NAME-bak/turnip $NAME/
 
+# Comment out image_processing, otherwise libvips is required
+sed -i '' 's/^gem "image_processing"/# gem "image_processing"/' $NAME/Gemfile
+
 cat <<EOF >> $NAME/Gemfile
 gem 'async'
 gem 'async-io'
@@ -94,11 +97,11 @@ gem 'juniter'
 EOF
 
 (
-	cd $NAME
-        bundle install
-	bin/rails generate migration CreateArticles title:string body:text
-	bin/rails db:migrate
-	bin/rails db:seed
+  cd $NAME
+  bundle install
+  bin/rails generate migration CreateArticles title:string body:text
+  bin/rails db:migrate
+  bin/rails db:seed
 )
 
 rm -rf $NAME/.git
