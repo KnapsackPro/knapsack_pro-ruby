@@ -22,22 +22,18 @@ cp $NAME-bak/app/controllers/calculator_controller.rb $NAME/app/controllers
 cp $NAME-bak/app/controllers/pending_controller.rb $NAME/app/controllers
 cp $NAME-bak/app/controllers/welcome_controller.rb $NAME/app/controllers
 cp $NAME-bak/app/models/article.rb $NAME/app/models
-cp $NAME-bak/bin/bin_knapsack* $NAME/bin/
 cp $NAME-bak/bin/collect_junit_xml_reports.rb $NAME/bin/
 cp $NAME-bak/bin/knapsack* $NAME/bin/
 cp $NAME-bak/bin/slowest_test_file_exceeded_allowed_limit $NAME/bin/
 cp $NAME-bak/config/cucumber.yml $NAME/config/
 cp $NAME-bak/config/routes.rb $NAME/config/
 cp $NAME-bak/lib/tasks/* $NAME/lib/tasks
-cp -R $NAME-bak/.circleci $NAME/
 cp -R $NAME-bak/.codefresh $NAME/
 cp -R $NAME-bak/.semaphore $NAME/
 cp -R $NAME-bak/app/services $NAME/app/
 cp -R $NAME-bak/app/views/articles $NAME/app/views/
 cp -R $NAME-bak/app/views/calculator $NAME/app/views/
 cp -R $NAME-bak/app/views/welcome $NAME/app/views/
-cp -R $NAME-bak/bin/edge_cases $NAME/bin
-cp -R $NAME-bak/bin/record_many_nodes $NAME/bin/
 cp -R $NAME-bak/features $NAME/
 cp -R $NAME-bak/spec $NAME/
 cp -R $NAME-bak/spec_examples $NAME/
