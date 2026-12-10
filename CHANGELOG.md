@@ -2,7 +2,9 @@
 
 ### Unreleased
 
-* (patch) Upon connection failure, limit diagnostics to prevent the risk of a leak in the logs (previously this relied only on CI masking)
+### 11.1.1
+
+* Upon connection failure, limit diagnostics to prevent the risk of a leak in the logs (previously this relied only on CI masking)
 
 ### 11.1.0
 

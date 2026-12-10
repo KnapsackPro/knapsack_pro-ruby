@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    knapsack_pro (11.1.0)
+    knapsack_pro (11.1.1)
       rake
       thor (~> 1.4)
 
@@ -692,7 +692,7 @@ CHECKSUMS
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
   juniter (0.1.2) sha256=491fd41656b1dc4c4d72b97cf4c5cf92525564baa814d8d076bc15a78717af0b
   kamal (2.12.0) sha256=c51d1ab085e515470f98d0c0f043637122b5ebf76e8b610cb1fbbed0b7f9b8fa
-  knapsack_pro (11.1.0)
+  knapsack_pro (11.1.1)
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   launchy (3.1.1) sha256=72b847b5cc961589dde2c395af0108c86ff0119f42d4648d25b5440ebb10059e
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
