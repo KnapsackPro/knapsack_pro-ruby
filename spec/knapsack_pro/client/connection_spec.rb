@@ -72,9 +72,17 @@ shared_examples 'when retry request' do
 
     before do
       expect(KnapsackPro).to receive(:logger).at_least(1).and_return(logger)
-      allow(http).to receive(:set_debug_output)
       allow(http).to receive(:ipaddr).and_return(nil)
       allow(logger).to receive(:warn).at_least(:once)
+
+      expect(logger).to receive(:warn).with('KNAPSACK_PRO_*').once
+      expect(logger).to receive(:warn).with('==============').once
+      expect(logger).to receive(:warn).with('KNAPSACK_PRO_ENDPOINT=http://api.knapsackpro.localhost:3000').once
+      expect(logger).not_to receive(:warn).with(a_string_including('KNAPSACK_PRO_TEST_SUITE_TOKEN'))
+      expect(logger).not_to receive(:warn).with(a_string_including(test_suite_token))
+      expect(logger).not_to receive(:warn).with(a_string_including('KNAPSACK_PRO_SALT'))
+      expect(logger).not_to receive(:warn).with(a_string_including('fake-encryption-salt'))
+      expect(logger).not_to receive(:warn).with(a_string_including('GITHUB_ACTIONS'))
     end
 
     it do
@@ -291,6 +299,7 @@ describe KnapsackPro::Client::Connection do
     {
       'KNAPSACK_PRO_ENDPOINT' => 'http://api.knapsackpro.localhost:3000',
       'KNAPSACK_PRO_TEST_SUITE_TOKEN' => test_suite_token,
+      'KNAPSACK_PRO_SALT' => 'fake-encryption-salt',
       'GITHUB_ACTIONS' => 'true',
     }
   end

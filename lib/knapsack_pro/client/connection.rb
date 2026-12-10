@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'stringio'
-
 module KnapsackPro
   module Client
     class Connection
@@ -12,7 +10,6 @@ module KnapsackPro
 
       def initialize(action)
         @action = action
-        @http_debug_output = StringIO.new
       end
 
       def call
@@ -110,7 +107,6 @@ module KnapsackPro
              SocketError, Net::OpenTimeout, Net::ReadTimeout, OpenSSL::SSL::SSLError => e
         attempt_count += 1
         log_diagnostics(e, attempt_count)
-        @http.set_debug_output(@http_debug_output) if attempt_count == max_request_retries
         if attempt_count <= max_request_retries
           backoff(attempt_count)
           rotate_ip
@@ -132,8 +128,6 @@ module KnapsackPro
         return if attempt_count < max_request_retries + 1
 
         error.backtrace.each { |line| logger.warn(line) }
-        logger.warn('Net::HTTP debug output:')
-        @http_debug_output.string.each_line { |line| logger.warn(line.chomp) }
 
         require 'open3'
         require 'shellwords'
@@ -142,11 +136,7 @@ module KnapsackPro
         port = endpoint_uri.port.to_s
 
         [
-          [['dig', host], {}],
-          [['nslookup', host], {}],
-          [['curl', '-v', "#{host}:#{port}"], {}],
-          [['nc', '-vz', host, port], {}],
-          [['openssl', 's_client', '-connect', "#{host}:#{port}"], { stdin_data: '' }]
+          [['curl', "#{host}:#{port}"], {}]
         ].each do |argv, options|
           command = Shellwords.join(argv)
           logger.warn(command)
@@ -165,6 +155,7 @@ module KnapsackPro
         ENV.each do |key, value|
           next unless key.start_with?('KNAPSACK_PRO')
           next if key.include?('TOKEN')
+          next if key == 'KNAPSACK_PRO_SALT'
           logger.warn("#{key}=#{value}")
         end
       end
