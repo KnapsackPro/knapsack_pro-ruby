@@ -16,7 +16,7 @@ module KnapsackPro
       return ($stderr.puts "Nothing to run") if failed_paths.size.zero?
 
       $stderr.puts "Retrying #{failed_paths.size} tests..."
-      exec Gem.bin_path("rspec-core", "rspec"), *(runner_args + failed_paths)
+      exec Gem.bin_path("rspec-core", "rspec"), *(runner_args + ["--"] + failed_paths)
     end
 
     private

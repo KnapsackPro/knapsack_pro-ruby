@@ -22,7 +22,7 @@ describe "commands" do
 
       expect_any_instance_of(Kernel).to receive(:exec) do |_klass, bin, *args|
         expect(bin).to include("rspec")
-        expect(args).to eq(["--formatter", "progress", "spec/a_spec.rb[1:2:3]"])
+        expect(args).to eq(["--formatter", "progress", "--", "spec/a_spec.rb[1:2:3]"])
       end
 
       env = { "KNAPSACK_PRO_TEST_SUITE_TOKEN" => "abc:123" }
