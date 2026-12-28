@@ -3,6 +3,7 @@
 ### Unreleased
 
 * Ensure `failed_paths` in `bundle exec knapsack_pro retry` are treated as positional arguments
+* Properly escape shellwords
 
 ### 11.1.1
 

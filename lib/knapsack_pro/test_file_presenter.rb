@@ -3,10 +3,8 @@
 module KnapsackPro
   class TestFilePresenter
     def self.stringify_paths(test_file_paths)
-      test_file_paths
-      .map do |test_file|
-        %{"#{test_file}"}
-      end.join(' ')
+      require "shellwords"
+      Shellwords.join(test_file_paths)
     end
 
     def self.paths(test_files)

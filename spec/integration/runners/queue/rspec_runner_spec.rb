@@ -149,11 +149,11 @@ describe "#{KnapsackPro::Runners::Queue::RSpecRunner} - Integration tests", :cle
       expect(actual.stdout).to include('C1 test example')
 
       expect(actual.stdout).to include('INFO -- knapsack_pro: To retry the last batch of tests fetched from the Queue API, please run the following command on your machine:')
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration "spec_integration/a_spec.rb" "spec_integration/b_spec.rb"')
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration "spec_integration/c_spec.rb"')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration spec_integration/a_spec.rb spec_integration/b_spec.rb')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration spec_integration/c_spec.rb')
 
       expect(actual.stdout).to include('INFO -- knapsack_pro: To retry all the tests assigned to this CI node, please run the following command on your machine:')
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration "spec_integration/a_spec.rb" "spec_integration/b_spec.rb" "spec_integration/c_spec.rb"')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --format d --default-path spec_integration spec_integration/a_spec.rb spec_integration/b_spec.rb spec_integration/c_spec.rb')
 
       expect(actual.stdout).to include('3 examples, 0 failures')
 
@@ -922,12 +922,12 @@ describe "#{KnapsackPro::Runners::Queue::RSpecRunner} - Integration tests", :cle
       expect(actual.stdout).to include('Randomized with seed 123')
 
       # 1st batch
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration "spec_integration/a_spec.rb" "spec_integration/b_spec.rb"')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration spec_integration/a_spec.rb spec_integration/b_spec.rb')
       # 2nd batch
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration "spec_integration/c_spec.rb"')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration spec_integration/c_spec.rb')
 
       # the final RSpec command with seed
-      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration "spec_integration/a_spec.rb" "spec_integration/b_spec.rb" "spec_integration/c_spec.rb"')
+      expect(actual.stdout).to include('INFO -- knapsack_pro: bundle exec rspec --order rand:123 --format progress --default-path spec_integration spec_integration/a_spec.rb spec_integration/b_spec.rb spec_integration/c_spec.rb')
 
       expect(actual.exit_code).to eq 0
     end
@@ -1620,7 +1620,7 @@ describe "#{KnapsackPro::Runners::Queue::RSpecRunner} - Integration tests", :cle
         OUTPUT
       )
 
-      expect(actual.stdout).to match(/To retry the last batch of tests fetched from the Queue API, please run the following command on your machine:.*bundle exec rspec --format documentation --default-path spec_integration "spec_integration\/b_spec.rb" "spec_integration\/c_spec.rb"/m)
+      expect(actual.stdout).to match(/To retry the last batch of tests fetched from the Queue API, please run the following command on your machine:.*bundle exec rspec --format documentation --default-path spec_integration spec_integration\/b_spec.rb spec_integration\/c_spec.rb/m)
 
       expect(actual.stdout).to include('Use the following backtrace(s) to find the line of code that got stuck if the CI node hung and terminated your tests.')
       expect(actual.stdout).to include('Running specs in the main thread:')
