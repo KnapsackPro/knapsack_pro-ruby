@@ -57,7 +57,7 @@ module KnapsackPro
             stringified_cli_args.sub!(" --format #{formatter}", '')
           end
 
-          messages << "bundle exec rspec #{stringified_cli_args} " + KnapsackPro::TestFilePresenter.stringify_paths(test_file_paths)
+          messages << "bundle exec rspec #{stringified_cli_args} -- " + KnapsackPro::TestFilePresenter.stringify_paths(test_file_paths)
 
           messages
         end

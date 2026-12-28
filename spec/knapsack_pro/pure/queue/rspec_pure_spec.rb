@@ -211,7 +211,7 @@ describe KnapsackPro::Pure::Queue::RSpecPure do
       it 'returns messages with the RSpec command' do
         expect(subject).to eq([
           'To retry the last batch of tests fetched from the Queue API, please run the following command on your machine:',
-          'bundle exec rspec --format documentation a_spec.rb b_spec.rb',
+          'bundle exec rspec --format documentation -- a_spec.rb b_spec.rb',
         ])
       end
     end
@@ -222,7 +222,7 @@ describe KnapsackPro::Pure::Queue::RSpecPure do
       it 'returns messages with the RSpec command' do
         expect(subject).to eq([
           'To retry all the tests assigned to this CI node, please run the following command on your machine:',
-          'bundle exec rspec --format documentation a_spec.rb b_spec.rb',
+          'bundle exec rspec --format documentation -- a_spec.rb b_spec.rb',
         ])
       end
     end
