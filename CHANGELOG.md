@@ -2,6 +2,8 @@
 
 ### Unreleased
 
+### 11.1.2
+
 * Ensure `failed_paths` in `bundle exec knapsack_pro retry` are treated as positional arguments
 * Properly escape shellwords
 * (RSpec && `KNAPSACK_PRO_SINGLE_BATCH=true`) Ensure paths are treated as positional arguments
